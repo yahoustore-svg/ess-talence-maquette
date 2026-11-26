@@ -1,2 +1,3 @@
-# ess-talence-maquette
-Maquette de démonstration AXEN pour Le marché du coin (Talence). Non officielle.
+# Le marché du coin, chez Rabah (maquette)
+
+Maquette de démonstration préparée par AXEN. Non officielle, non indexée.
