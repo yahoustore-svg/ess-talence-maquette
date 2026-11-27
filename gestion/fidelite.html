@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clients de la carte | Gestion, Le marché du coin</title>
+<meta name="description" content="Clients de la carte de fidélité du marché du coin : dépenses, achats, cagnotte, notifications.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17110f">
+<link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+<link rel="preload" href="../assets/fonts/BigShouldersDisplay-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/gestion.css">
+</head>
+<body class="g-corps" data-page="fidelite">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="g-app">
+  <aside class="g-cote" id="g-cote" aria-label="Menu de gestion">
+    <a class="g-marque" href="../gestion/index.html"><img src="../assets/logo/taureau-blanc.png" alt="" width="281" height="192"><span><b>Le marché du coin</b><small>Espace de gestion</small></span></a>
+    <nav class="g-nav" aria-label="Espace de gestion"><a href="../gestion/index.html"><span>Tableau de bord</span><b class="g-pastille" data-compte-nav="tableau" hidden></b></a><a href="../gestion/commandes.html"><span>Commandes</span><b class="g-pastille" data-compte-nav="commandes" hidden></b></a><a href="../gestion/produits.html"><span>Produits</span><b class="g-pastille" data-compte-nav="produits" hidden></b></a><a href="../gestion/promotions.html"><span>Promotions</span><b class="g-pastille" data-compte-nav="promotions" hidden></b></a><a href="../gestion/packs.html"><span>Packs et colis</span><b class="g-pastille" data-compte-nav="packs" hidden></b></a><a href="../gestion/fidelite.html" aria-current="page"><span>Clients fidélité</span><b class="g-pastille" data-compte-nav="fidelite" hidden></b></a><a href="../gestion/statistiques.html"><span>Statistiques</span><b class="g-pastille" data-compte-nav="statistiques" hidden></b></a><a href="../gestion/demandes.html"><span>Demandes</span><b class="g-pastille" data-compte-nav="demandes" hidden></b></a><a href="../gestion/reglages.html"><span>Réglages</span><b class="g-pastille" data-compte-nav="reglages" hidden></b></a></nav>
+    <div class="g-cote__bas">
+      <a class="g-voir" href="../index.html">Voir le site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+      <p>Connecté : <b data-g-qui>Rabah</b><br><a href="../gestion/connexion.html" data-deconnexion>Se déconnecter</a></p>
+    </div>
+  </aside>
+  <div class="g-principal">
+    <header class="g-haut">
+      <button type="button" class="g-burger" aria-controls="g-cote" aria-expanded="false"><span aria-hidden="true"></span>Menu</button>
+      <div class="g-haut__titre"><p class="g-date" data-date-jour>Aujourd’hui</p><h1>Clients de la carte</h1><p class="g-sous">Qui revient, combien ils dépensent, ce qu’ils achètent. Et un message à tous en deux clics.</p></div>
+      <div class="g-haut__actions"><a class="btn btn--petit" href="#notifier">Envoyer une notification</a></div>
+    </header>
+    <main id="contenu" class="g-contenu">
+
+<div class="g-kpis" data-kpis="fidelite"></div>
+<section class="g-panneau "><div class="g-panneau__tete"><h2>Les clients</h2></div><div class="g-outils g-outils--dans">
+  <label class="g-recherche"><span class="visuellement-cache">Chercher un client</span><input type="search" placeholder="Prénom, numéro de carte…" data-recherche-client></label>
+  <label class="g-select"><span class="visuellement-cache">Filtrer</span><select data-filtre-client><option value="">Tous les clients</option><option value="meilleurs">Les 10 meilleurs clients</option><option value="inactifs">Pas venus depuis 30 jours</option><option value="nouveaux">Inscrits ce mois-ci</option><option value="cagnotte">Cagnotte à utiliser</option></select></label>
+  <label class="g-select"><span class="visuellement-cache">Trier</span><select data-tri-client><option value="total">Trier par dépense</option><option value="achats">Par nombre d’achats</option><option value="dernier">Par dernier passage</option><option value="nom">Par prénom</option></select></label>
+</div>
+<div class="g-table-zone"><table class="g-table g-table--clients"><thead><tr><th scope="col">Client</th><th scope="col" class="g-num">Achats</th><th scope="col" class="g-num">Dépensé</th><th scope="col">Dernier passage</th><th scope="col">Achète surtout</th><th scope="col" class="g-num">Cagnotte</th><th scope="col"><span class="visuellement-cache">Détail</span></th></tr></thead><tbody data-liste-clients></tbody></table></div></section>
+<div class="g-grille g-grille--2-1" id="notifier">
+  <section class="g-panneau "><div class="g-panneau__tete"><h2>Envoyer une notification</h2></div><form class="formulaire g-form" id="form-notif" novalidate>
+    <div class="champ"><label for="nt-cible">À qui ?</label><select id="nt-cible" name="cible"><option value="tous">Tous les clients qui acceptent les notifications</option><option value="inactifs">Les clients pas venus depuis 30 jours</option><option value="meilleurs">Les 10 meilleurs clients</option><option value="proches">Ceux qui passent près du magasin (iPhone)</option></select></div>
+    <p class="g-rappel" data-nb-cible></p>
+    <div class="champ"><label for="nt-texte">Le message</label><textarea id="nt-texte" name="texte" maxlength="140" required placeholder="Ex. : Ce week-end, brochettes marinées à 11,90 € le kilo. Montrez votre carte en caisse."></textarea><span class="aide"><span data-compteur-texte>0</span> / 140 caractères. Une à deux notifications par semaine au maximum.</span></div>
+    <div class="g-modeles"><span>Idées :</span><button type="button" class="g-puce" data-modele="promo">La promo du week-end</button><button type="button" class="g-puce" data-modele="arrivage">Arrivage d’agneau</button><button type="button" class="g-puce" data-modele="ramadan">Ramadan</button></div>
+    <p class="erreur-etape" role="alert" hidden></p>
+    <button class="btn btn--petit" type="submit">Envoyer la notification</button>
+  </form></section>
+  <section class="g-panneau "><div class="g-panneau__tete"><h2>Ce que voit le client</h2></div><div class="g-tel" aria-hidden="true"><div class="g-tel__ecran"><p class="g-tel__heure" data-heure>09:41</p><div class="g-tel__notif"><img src="../assets/logo/apple-touch-icon.png" alt="" width="38" height="38"><div><b>Le marché du coin</b><span data-apercu-notif>Votre message apparaîtra ici.</span><small>maintenant</small></div></div></div></div></section>
+</div>
+<section class="g-panneau "><div class="g-panneau__tete"><h2>Notifications envoyées</h2></div><div class="g-table-zone"><table class="g-table"><thead><tr><th scope="col">Date</th><th scope="col">Message</th><th scope="col">Envoyée à</th><th scope="col" class="g-num">Clients</th></tr></thead><tbody data-liste-notifs></tbody></table></div></section>
+<section class="g-panneau "><div class="g-panneau__tete"><h2>Les règles de la carte</h2></div><p class="g-regles" data-regles></p><p><a class="lien" href="../gestion/reglages.html#reglages-carte">Changer les règles</a></p></section>
+<dialog id="fen-client" class="g-fen" aria-labelledby="fen-client-titre"><div class="g-fen__dedans"><div class="g-fen__tete"><h2 id="fen-client-titre"><span data-titre-client>Client</span></h2><button type="button" class="g-fermer" data-fermer-fen aria-label="Fermer">×</button></div><div data-detail-client></div></div></dialog>
+<dialog id="fen-caisse" class="g-fen" aria-labelledby="fen-caisse-titre"><div class="g-fen__dedans"><div class="g-fen__tete"><h2 id="fen-caisse-titre">Ajouter un achat en caisse</h2><button type="button" class="g-fermer" data-fermer-fen aria-label="Fermer">×</button></div><form class="formulaire g-form" id="form-caisse" novalidate>
+  <input type="hidden" name="client">
+  <p class="g-rappel" data-caisse-client></p>
+  <div class="champ"><label for="cs-montant">Montant du ticket (€)</label><input id="cs-montant" name="montant" type="number" min="0.5" step="0.01" inputmode="decimal" required><span class="aide">Version réelle : la caisse l’envoie seule quand le client montre sa carte.</span></div>
+  <p class="erreur-etape" role="alert" hidden></p>
+  <div class="g-fen__actions"><button class="btn btn--petit" type="submit">Ajouter à sa carte</button><button type="button" class="retour" data-fermer-fen>Annuler</button></div>
+</form></div></dialog>
+    </main>
+    <p class="g-demo"><b>Démonstration</b> : tout ce que vous modifiez ici est enregistré dans ce navigateur et se voit aussitôt sur le site. Dans la version réelle, les données vivent sur un serveur sécurisé, chaque employé a son accès, et la caisse alimente les ventes et la carte de fidélité.</p>
+  </div>
+</div>
+<div class="g-fond-menu" data-fermer-menu hidden></div>
+<div class="g-toast" id="g-toast" role="status" aria-live="polite" hidden></div>
+<script src="../assets/js/catalogue.js" defer></script>
+<script src="../assets/js/magasin.js" defer></script>
+<script src="../assets/js/gestion.js" defer></script>
+</body>
+</html>

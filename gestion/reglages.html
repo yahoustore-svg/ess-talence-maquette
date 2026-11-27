@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réglages | Gestion, Le marché du coin</title>
+<meta name="description" content="Réglages du site du marché du coin : bandeau d’annonce, horaires, délai de préparation, règles de la carte de fidélité.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17110f">
+<link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+<link rel="preload" href="../assets/fonts/BigShouldersDisplay-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/gestion.css">
+</head>
+<body class="g-corps" data-page="reglages">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="g-app">
+  <aside class="g-cote" id="g-cote" aria-label="Menu de gestion">
+    <a class="g-marque" href="../gestion/index.html"><img src="../assets/logo/taureau-blanc.png" alt="" width="281" height="192"><span><b>Le marché du coin</b><small>Espace de gestion</small></span></a>
+    <nav class="g-nav" aria-label="Espace de gestion"><a href="../gestion/index.html"><span>Tableau de bord</span><b class="g-pastille" data-compte-nav="tableau" hidden></b></a><a href="../gestion/commandes.html"><span>Commandes</span><b class="g-pastille" data-compte-nav="commandes" hidden></b></a><a href="../gestion/produits.html"><span>Produits</span><b class="g-pastille" data-compte-nav="produits" hidden></b></a><a href="../gestion/promotions.html"><span>Promotions</span><b class="g-pastille" data-compte-nav="promotions" hidden></b></a><a href="../gestion/packs.html"><span>Packs et colis</span><b class="g-pastille" data-compte-nav="packs" hidden></b></a><a href="../gestion/fidelite.html"><span>Clients fidélité</span><b class="g-pastille" data-compte-nav="fidelite" hidden></b></a><a href="../gestion/statistiques.html"><span>Statistiques</span><b class="g-pastille" data-compte-nav="statistiques" hidden></b></a><a href="../gestion/demandes.html"><span>Demandes</span><b class="g-pastille" data-compte-nav="demandes" hidden></b></a><a href="../gestion/reglages.html" aria-current="page"><span>Réglages</span><b class="g-pastille" data-compte-nav="reglages" hidden></b></a></nav>
+    <div class="g-cote__bas">
+      <a class="g-voir" href="../index.html">Voir le site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+      <p>Connecté : <b data-g-qui>Rabah</b><br><a href="../gestion/connexion.html" data-deconnexion>Se déconnecter</a></p>
+    </div>
+  </aside>
+  <div class="g-principal">
+    <header class="g-haut">
+      <button type="button" class="g-burger" aria-controls="g-cote" aria-expanded="false"><span aria-hidden="true"></span>Menu</button>
+      <div class="g-haut__titre"><p class="g-date" data-date-jour>Aujourd’hui</p><h1>Réglages</h1><p class="g-sous">Les informations du site que l’équipe peut changer seule.</p></div>
+      
+    </header>
+    <main id="contenu" class="g-contenu">
+
+<form class="g-reglages" id="form-reglages" novalidate>
+  <section class="g-panneau "><div class="g-panneau__tete"><h2>Bandeau d’annonce sur le site</h2></div><div class="champ"><label for="rg-annonce">Message affiché en haut de toutes les pages</label><input id="rg-annonce" name="annonce" maxlength="110" placeholder="Ex. : Fermeture exceptionnelle à 17 h le 24 décembre"><span class="aide">Laissez vide pour ne rien afficher.</span></div><div class="g-apercu-annonce" data-apercu-annonce hidden></div></section>
+  <section class="g-panneau "><div class="g-panneau__tete"><h2>Commandes pour retrait</h2></div><div class="ligne-champs"><div class="champ"><label for="rg-wa">Numéro WhatsApp qui reçoit les commandes</label><input id="rg-wa" name="whatsapp" type="tel" inputmode="tel" placeholder="06 66 55 88 52 (à confirmer)"><span class="aide">Vide dans la démonstration : WhatsApp demande alors à qui envoyer.</span></div><div class="champ"><label for="rg-delai">Délai de préparation (heures)</label><input id="rg-delai" name="delai" type="number" min="1" max="24" step="1" inputmode="numeric"><span class="aide">Les créneaux plus proches ne sont pas proposés.</span></div></div></section>
+  <section class="g-panneau "><div class="g-panneau__tete"><h2>Horaires</h2></div><div class="ligne-champs"><div class="champ"><label for="rg-ouvre">Ouverture (heure)</label><input id="rg-ouvre" name="ouvre" type="number" min="5" max="12" step="1" inputmode="numeric"></div><div class="champ"><label for="rg-ferme">Fermeture (heure)</label><input id="rg-ferme" name="ferme" type="number" min="15" max="24" step="1" inputmode="numeric"></div></div><p class="g-gris">Mis à jour sur toutes les pages : « Ouvert, jusqu’à 20 h ».</p></section>
+  <section class="g-panneau " id="reglages-carte"><div class="g-panneau__tete"><h2>Carte de fidélité</h2></div><div class="ligne-champs"><div class="champ"><label for="rg-points">Points gagnés par euro dépensé</label><input id="rg-points" name="pointsParEuro" type="number" min="1" max="5" step="1" inputmode="numeric"></div><div class="champ"><label for="rg-seuil">Points pour 5 € offerts</label><input id="rg-seuil" name="seuil" type="number" min="50" max="500" step="10" inputmode="numeric"></div></div><label class="coche"><input type="checkbox" name="ramadanDouble"> Points doublés pendant le mois de Ramadan</label></section>
+  <div class="g-barre-enregistrer"><button class="btn" type="submit">Enregistrer les réglages <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></button><span class="g-gris" data-etat-reglages></span></div>
+</form>
+<section class="g-panneau "><div class="g-panneau__tete"><h2>Données de la démonstration</h2></div><p>Pour la présentation, toutes les données sont des exemples : 26 clients, un mois de ventes, des promotions et des demandes. Vous pouvez les remettre à l’état de départ à tout moment.</p>
+  <div class="g-actions-ligne"><button type="button" class="btn btn--petit btn--encre" data-export-json>Télécharger une sauvegarde</button><button type="button" class="g-danger" data-reinitialiser>Remettre la démonstration à zéro</button></div>
+  <p class="g-confirmer" data-confirmer-reinit hidden>Tout ce qui a été ajouté sera effacé. <button type="button" class="g-danger g-danger--plein" data-reinit-oui>Oui, tout remettre à zéro</button> <button type="button" class="retour" data-reinit-non>Non, garder</button></p></section>
+    </main>
+    <p class="g-demo"><b>Démonstration</b> : tout ce que vous modifiez ici est enregistré dans ce navigateur et se voit aussitôt sur le site. Dans la version réelle, les données vivent sur un serveur sécurisé, chaque employé a son accès, et la caisse alimente les ventes et la carte de fidélité.</p>
+  </div>
+</div>
+<div class="g-fond-menu" data-fermer-menu hidden></div>
+<div class="g-toast" id="g-toast" role="status" aria-live="polite" hidden></div>
+<script src="../assets/js/catalogue.js" defer></script>
+<script src="../assets/js/magasin.js" defer></script>
+<script src="../assets/js/gestion.js" defer></script>
+</body>
+</html>

@@ -773,3 +773,18 @@ h1 em,h2 em{font-style:normal;background:linear-gradient(transparent 62%,var(--s
   .barre-achat .btn-ajout{flex:0 0 auto;min-height:48px;padding:0 20px}
   .outils{padding-left:0;border-left:0}
 }
+
+/* v3 (27/11/2026) : ce que l'équipe change dans l'espace de gestion */
+.annonce{background:var(--safran);color:var(--encre);font-size:15px;line-height:1.4;padding:10px 0;text-align:center;font-weight:500}
+.annonce b{margin-right:10px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.prix-avant{font-size:14px;color:var(--gris);font-weight:600}
+.fiche__prix .prix-avant{font-size:19px}
+.carte-prod--epuise .carte-prod__photo img{filter:grayscale(.75);opacity:.7}
+.achat--epuise{display:flex;align-items:center;min-height:44px}
+.epuise{margin:0;font-size:14.5px;line-height:1.4;color:var(--gris)}
+.epuise b{color:var(--rouge-sombre);text-transform:uppercase;letter-spacing:.05em;font-size:13.5px;margin-right:6px}
+.btn-ajout[disabled]{background:var(--champ);color:var(--encre);cursor:not-allowed}
+/* v3 : cibles tactiles et « − » grisé à la plus petite quantité */
+.carte-prod h3 a{display:block;padding-block:4px;margin-block:-4px}
+.qte button:disabled{color:#B3ABA7;cursor:default}
+.qte button:disabled:hover{background:none}

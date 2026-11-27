@@ -3,7 +3,10 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const OUVRE = 8, FERME = 20;
+  // Données de l'espace de gestion (magasin.js) : prix, promos, ruptures, nouveautés, packs, réglages
+  const M = window.MDC, E = M ? M.etat() : null, RG = E ? E.reglages : {};
+  const OUVRE = RG.ouvre || 8, FERME = RG.ferme || 20;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   const RACINE = (() => { const s = $('script[src$="assets/js/site.js"]'); return s ? s.getAttribute('src').replace('assets/js/site.js', '') : ''; })();
   const stock = {
@@ -37,6 +40,93 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) fermer(); });
   }
 
+  /* ---------- Ce que l'équipe a changé dans l'espace de gestion ---------- */
+  const PRODS = M ? M.produits(E) : [];
+  const PAR_ID = new Map(PRODS.map(p => [p.id, p]));
+  const RAYONS = M ? Object.fromEntries(M.CAT.rayons.map(r => [r.slug, r])) : {};
+  const libelleP = p => p.unite === 'kg' ? '/kg' : (p.libelle || p.unite);
+  const pasP = p => p.pas || (p.unite === 'kg' ? 0.5 : 1);
+  const imgP = p => M ? M.image(p, RACINE) : '';
+  const imgPanier = p => p.photo ? 'photo:' + p.id : (p.img || (M ? M.SANS_PHOTO : ''));
+  const lienP = p => RACINE + (p.base ? `produits/${p.id}.html` : `produits/produit.html?id=${encodeURIComponent(p.id)}`);
+  const tamponHTML = b => b ? `<span class="tampon tampon--${b}" aria-label="${b === 'promo' ? 'Promotion de la semaine' : 'Nouveauté'}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="cercle-${b}" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#cercle-${b}">${b === 'promo' ? 'PROMO · DE LA SEMAINE · PROMO · DE LA SEMAINE ·' : 'NOUVEAU · NOUVEAU · NOUVEAU · NOUVEAU ·'}</textPath></text></svg><b>${b === 'promo' ? 'Promo' : 'Nouveau'}</b></span>` : '';
+  const prixHTML = p => `<b>${euros(p.prixAffiche)}</b> <span>${esc(libelleP(p))}</span>${p.promo ? ` <s class="prix-avant"><span class="visuellement-cache">au lieu de </span>${euros(p.prix)}</s>` : ''}`;
+  const donneesBrutes = p => JSON.stringify({ id: p.id, nom: p.nom, prix: p.prixAffiche, unite: p.unite, libelle: libelleP(p), pas: pasP(p), img: imgPanier(p) });
+  const achatHTML = (p, grand = false) => !p.dispo
+    ? `<div class="achat${grand ? ' achat--grand' : ''} achat--epuise"><p class="epuise"><b>Épuisé aujourd’hui</b>${grand ? ' Demandez au comptoir ou revenez demain.' : ''}</p></div>`
+    : `<div class="achat${grand ? ' achat--grand' : ''}"><div class="qte" data-qte data-pas="${pasP(p)}" data-unite="${p.unite}"><button type="button" class="qte-moins" aria-label="Retirer ${pasP(p) === 0.5 ? '500 g' : 'une unité'}">−</button><output aria-live="polite">${p.unite === 'kg' ? '1 kg' : '1'}</output><button type="button" class="qte-plus" aria-label="Ajouter ${pasP(p) === 0.5 ? '500 g' : 'une unité'}">+</button></div><button type="button" class="btn-ajout" data-ajouter="${esc(donneesBrutes(p))}"><span>${grand ? 'Ajouter au panier' : 'Ajouter'}</span></button></div>`;
+  const carteJS = (p, i) => `<article class="carte-prod${p.dispo ? '' : ' carte-prod--epuise'}" data-id="${esc(p.id)}" data-nom="${esc(p.nom.toLowerCase())}" data-prix="${p.prixAffiche}" data-ordre="${i}"><a class="carte-prod__photo" href="${lienP(p)}" tabindex="-1" aria-hidden="true"><img src="${imgP(p)}" width="800" height="800" alt="${esc(p.nom)}" loading="lazy" decoding="async"></a>${tamponHTML(p.tampon)}<div class="carte-prod__corps"><h3><a href="${lienP(p)}">${esc(p.nom)}</a></h3><p class="carte-prod__prix">${prixHTML(p)}</p><p class="carte-prod__sous">${esc(p.usage || RAYONS[p.rayon]?.court || '')}</p>${achatHTML(p)}</div></article>`;
+  function appliquerCarte(el) {
+    const p = PAR_ID.get(el.dataset.id); if (!p) return;
+    if (p.masque) { el.remove(); return; }
+    el.dataset.prix = p.prixAffiche;
+    const h = $('h3 a', el); if (h && h.textContent !== p.nom) { h.textContent = p.nom; el.dataset.nom = p.nom.toLowerCase(); }
+    const im = $('.carte-prod__photo img', el); if (im && p.photo) { im.removeAttribute('srcset'); im.src = p.photo; }
+    const px = $('.carte-prod__prix', el); if (px) px.innerHTML = prixHTML(p);
+    $('.tampon', el)?.remove(); if (p.tampon) $('.carte-prod__photo', el)?.insertAdjacentHTML('afterend', tamponHTML(p.tampon));
+    const zone = $('.achat', el); if (zone) zone.outerHTML = achatHTML(p);
+    el.classList.toggle('carte-prod--epuise', !p.dispo);
+  }
+  function appliquerFiche(f) {
+    const p = PAR_ID.get(f.dataset.id); if (!p) return;
+    const h1 = $('h1', f); if (h1 && h1.textContent !== p.nom) h1.textContent = p.nom;
+    const ch = $('.chapo', f); if (ch && p.desc) ch.textContent = p.desc;
+    const im = $('.fiche__photo img', f); if (im && p.photo) { im.removeAttribute('srcset'); im.src = p.photo; }
+    $('.fiche__photo .tampon', f)?.remove(); if (p.tampon) $('.fiche__photo img', f)?.insertAdjacentHTML('afterend', tamponHTML(p.tampon));
+    const px = $('.fiche__prix', f); if (px) px.innerHTML = prixHTML(p);
+    const zone = $('.fiche__infos .achat', f);
+    if (zone) zone.outerHTML = p.masque ? '<div class="achat achat--grand achat--epuise"><p class="epuise"><b>Plus en ligne</b> Ce produit se demande au comptoir.</p></div>' : achatHTML(p, true);
+    const barre = $('.barre-achat', f); if (barre) { if (!p.dispo || p.masque) barre.remove(); else { const b = $('span b', barre); if (b) b.textContent = euros(p.prixAffiche); } }
+  }
+  if (M) {
+    // Fiche d'un produit ajouté par le magasin (produits/produit.html?id=…)
+    const dyn = $('[data-fiche-dynamique]');
+    if (dyn) {
+      const id = new URLSearchParams(location.search).get('id'), p = id ? PAR_ID.get(id) : null;
+      if (p && !p.masque) {
+        const r = RAYONS[p.rayon] || { nom: 'La boutique', slug: 'index' };
+        document.title = `${p.nom} | Le marché du coin, Talence`;
+        $('[data-fil-nom]').textContent = p.nom;
+        $('[data-fiche-contenu]').innerHTML = `<div class="fiche__grille"><div class="fiche__photo"><img src="${imgP(p)}" width="800" height="800" alt="${esc(p.nom)}" fetchpriority="high">${tamponHTML(p.tampon)}</div><div class="fiche__infos"><a class="pastille-rayon" href="${RACINE}boutique/${r.slug}.html">${esc(r.nom)}</a><h1>${esc(p.nom)}</h1><p class="fiche__prix">${prixHTML(p)}</p><p class="chapo">${esc(p.desc || 'Nouveauté du magasin.')}</p>${p.usage ? `<p><b>Idéal pour</b> : ${esc(p.usage.toLowerCase())}.</p>` : ''}${achatHTML(p, true)}<p class="fiche__pesee">${p.unite === 'kg' ? 'Vendu au poids : le prix final est celui de la pesée au retrait.' : 'Prix à l’unité.'}</p><p><a class="lien" href="${RACINE}boutique/${r.slug}.html">${esc(r.nom)}</a> · <a class="lien" href="${RACINE}commander.html">Mon panier</a></p></div></div>`;
+      }
+    }
+    // Grilles : promotions et nouveautés recalculées, rayons complétés par les produits ajoutés
+    $$('[data-rayon]').forEach(g => {
+      const r = g.dataset.rayon;
+      if (['promotions', 'accueil', 'nouveautes'].includes(r)) {
+        let liste = PRODS.filter(p => !p.masque && p.tampon);
+        const tete = r === 'nouveautes' ? 'nouveau' : 'promo';
+        liste.sort((a, b) => (a.tampon === tete ? 0 : 1) - (b.tampon === tete ? 0 : 1) || (a.base ? 1 : 0) - (b.base ? 1 : 0));
+        if (r !== 'promotions') liste = liste.slice(0, 8);
+        g.innerHTML = liste.map(carteJS).join('');
+      } else {
+        $$('.carte-prod[data-id]', g).forEach(appliquerCarte);
+        PRODS.filter(p => !p.base && !p.masque && (r === 'tout' || p.rayon === r)).reverse().forEach(p => g.insertAdjacentHTML('afterbegin', carteJS(p, -1)));
+      }
+      const cpt = g.closest('.conteneur')?.querySelector('[data-compte]'); if (cpt) { const n = $$('.carte-prod', g).length; cpt.textContent = `${n} produit${n > 1 ? 's' : ''}`; }
+    });
+    $$('.carte-prod[data-id]').forEach(el => { if (!el.closest('[data-rayon]')) appliquerCarte(el); });
+    $$('.fiche[data-id]').forEach(appliquerFiche);
+    const visibles = PRODS.filter(p => !p.masque);
+    $$('.pastilles a').forEach(a => { const m = (a.getAttribute('href') || '').match(/boutique\/([a-z-]+)\.html$/), sp = $('span', a); if (!m || !sp) return; sp.textContent = m[1] === 'index' ? visibles.length : m[1] === 'promotions' ? visibles.filter(p => p.tampon).length : visibles.filter(p => p.rayon === m[1]).length; });
+    // Listes de courses des recettes
+    $$('.course[data-id]').forEach(li => {
+      const p = PAR_ID.get(li.dataset.id), b = $('[data-ajouter]', li); if (!p) return;
+      const em = $('em', li); if (em) em.textContent = `${euros(p.prixAffiche)} ${libelleP(p)}`;
+      if (b) { if (!p.dispo || p.masque) { b.disabled = true; b.removeAttribute('data-ajouter'); $('span', b).textContent = 'Épuisé'; } else b.dataset.ajouter = donneesBrutes(p); }
+    });
+    // Colis : ceux que le magasin a mis en ligne
+    const gc = $('[data-packs]');
+    if (gc) gc.innerHTML = M.packs(E).filter(c => c.actif).map(c => {
+      const p = { id: c.id, nom: `${c.nom}${c.poids ? ` (${c.poids})` : ''}`, prix: c.prix, prixAffiche: c.prix, unite: 'colis', libelle: 'le colis', dispo: true, img: `assets/produits/${c.img}-400.jpg`, photo: c.photo };
+      return `<article class="colis"><div class="colis__photo"><img src="${M.imagePack(c, RACINE)}" alt="${esc(c.nom)}" width="800" height="800" loading="lazy" decoding="async">${c.promo ? tamponHTML('promo') : ''}</div><div class="colis__corps"><h2>${esc(c.nom)} <span>${esc(c.poids || '')}</span></h2><p class="carte-prod__prix"><b>${euros(c.prix)}</b> <span>le colis</span></p>${c.pour ? `<p>${esc(c.pour)}</p>` : ''}<ul>${(c.contenu || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>${achatHTML(p)}</div></article>`;
+    }).join('') || '<p class="vide">Pas de colis en ce moment : demandez au comptoir.</p>';
+    // Bandeau d'annonce et horaires
+    if (RG.annonce) $('.maquette')?.insertAdjacentHTML('afterend', `<div class="annonce" role="note"><div class="conteneur"><b>Info du magasin</b> ${esc(RG.annonce)}</div></div>`);
+    if (OUVRE !== 8 || FERME !== 20) $$('.horaires .chiffre').forEach(el => { el.textContent = `${OUVRE} h – ${FERME} h`; });
+  }
+  const numeroWa = (() => { let d = String(RG.whatsapp || '').replace(/\D/g, ''); if (d.length === 10 && d[0] === '0') d = '33' + d.slice(1); return d.length >= 11 ? d : ''; })();
+
   /* ---------- Panier ---------- */
   const CLE = 'mdc-panier-v2';
   const lire = () => stock.lire(CLE, {});
@@ -49,7 +139,8 @@
     $$('[data-compteur]').forEach(el => { el.textContent = n; el.hidden = n === 0; if (rebond && !reduit) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.6,.5,1)' }); });
   }
   function ligneHTML(id, x) {
-    return `<img src="${RACINE + x.img}" alt="" width="64" height="64" loading="lazy"><div class="ligne__info"><b>${x.nom}</b><span>${x.prix ? euros(x.prix) + ' ' + x.libelle : ''}</span>${x.note ? `<em>${x.note.replace(/</g, '&lt;')}</em>` : ''}</div><div class="qte qte--petit"><button type="button" data-ligne-moins="${id}" aria-label="Retirer">−</button><output>${qteTxt(x.qte, x.unite)}</output><button type="button" data-ligne-plus="${id}" aria-label="Ajouter">+</button></div><b class="ligne__prix">${x.prix ? euros(x.prix * x.qte) : ''}</b>`;
+    const src = /^data:/.test(x.img || '') ? x.img : (x.img || '').startsWith('photo:') ? (PAR_ID.get(x.img.slice(6))?.photo || (M ? M.SANS_PHOTO : '')) : RACINE + x.img;
+    return `<img src="${src}" alt="" width="64" height="64" loading="lazy"><div class="ligne__info"><b>${x.nom}</b><span>${x.prix ? euros(x.prix) + ' ' + x.libelle : ''}</span>${x.note ? `<em>${x.note.replace(/</g, '&lt;')}</em>` : ''}</div><div class="qte qte--petit"><button type="button" data-ligne-moins="${id}" aria-label="Retirer">−</button><output>${qteTxt(x.qte, x.unite)}</output><button type="button" data-ligne-plus="${id}" aria-label="Ajouter">+</button></div><b class="ligne__prix">${x.prix ? euros(x.prix * x.qte) : ''}</b>`;
   }
   function brancherLignes(conteneur) {
     $$('[data-ligne-plus]', conteneur).forEach(b => b.addEventListener('click', () => { const p = lire(), x = p[b.dataset.lignePlus]; x.qte = +(x.qte + x.pas).toFixed(2); ecrire(p); }));
@@ -83,9 +174,12 @@
   $$('[data-qte]').forEach(q => {
     const pas = +q.dataset.pas, un = q.dataset.unite, out = $('output', q);
     let v = un === 'kg' ? 1 : 1; q.dataset.valeur = v;
-    const maj = () => { out.textContent = qteTxt(v, un); q.dataset.valeur = v; };
+    // « − » grisé à la plus petite quantité : on voit tout de suite qu'on ne peut pas descendre plus bas
+    const moins = $('.qte-moins', q);
+    const maj = () => { out.textContent = qteTxt(v, un); q.dataset.valeur = v; moins.disabled = v <= pas; };
     $('.qte-plus', q).addEventListener('click', () => { v = +(v + pas).toFixed(2); maj(); });
-    $('.qte-moins', q).addEventListener('click', () => { v = Math.max(pas, +(v - pas).toFixed(2)); maj(); });
+    moins.addEventListener('click', () => { v = Math.max(pas, +(v - pas).toFixed(2)); maj(); });
+    maj();
   });
   // Ajouter : la photo vole jusqu'au panier
   function envol(depuis) {
@@ -113,9 +207,9 @@
     const photo = b.closest('.carte-prod, .fiche, .colis, .course')?.querySelector('img');
     envol(photo);
     setTimeout(() => { majCompteurs(true); rendreTiroir(); rendrePage(); }, reduit ? 0 : 650);
-    const t = $('span', b), avant = t.textContent; b.setAttribute('data-ajoute', ''); t.textContent = 'Ajouté';
+    const t = $('span', b), avant = t.textContent; b.setAttribute('data-ajoute', ''); b.setAttribute('data-bouton-ok', ''); t.textContent = 'Ajouté'; // état passager du même bouton, déjà contrôlé
     const st = $('#statut-commande'); if (st) st.textContent = `${prod.nom} ajouté au panier.`;
-    setTimeout(() => { b.removeAttribute('data-ajoute'); t.textContent = avant; }, 1400);
+    setTimeout(() => { b.removeAttribute('data-ajoute'); b.removeAttribute('data-bouton-ok'); t.textContent = avant; }, 1400);
   }));
 
   // Tiroir
@@ -133,8 +227,9 @@
   const selJour = $('#retrait-jour'), selCren = $('#retrait-creneau');
   if (selJour && selCren) {
     const fmt = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long' });
-    const CRENEAUX = [8, 10, 12, 14, 16, 18], t = maintenant();
-    const libre = (jour, h) => jour > 0 || h >= t.h + 2;
+    const CRENEAUX = [], t = maintenant();
+    for (let h = OUVRE; h <= FERME - 2; h += 2) CRENEAUX.push(h);
+    const libre = (jour, h) => jour > 0 || h >= t.h + (RG.delai || 2);
     for (let i = 0; i < 7; i++) {
       if (!CRENEAUX.some(h => libre(i, h))) continue;
       const d = new Date(Date.now() + i * 864e5), o = document.createElement('option');
@@ -158,7 +253,13 @@
     const lignes = ids.map(id => `• ${qteTxt(p[id].qte, p[id].unite)}${p[id].unite === 'kg' ? '' : ' ×'} ${p[id].nom}${p[id].note ? ` (${p[id].note})` : ''}`);
     const msg = `Bonjour, je souhaite commander pour un retrait au marché du coin :\n${lignes.join('\n')}\n\nTotal estimé : ${euros(total(p))} (pesée au retrait)\nRetrait : ${f.get('jour')}, ${f.get('creneau')}\nNom : ${f.get('nom')}\nTéléphone : ${f.get('tel')}${f.get('message') ? `\nPrécision : ${f.get('message')}` : ''}\n\nPaiement au retrait. Merci !`;
     $('#message-wa').textContent = msg;
-    $('#lien-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    $('#lien-wa').href = `https://wa.me/${numeroWa}?text=` + encodeURIComponent(msg);
+    // La commande arrive aussi dans l'espace de gestion (une seule fois par message identique)
+    if (M) {
+      const cle = String([...msg].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
+      let deja = false; try { deja = sessionStorage.getItem('mdc-derniere-commande') === cle; sessionStorage.setItem('mdc-derniere-commande', cle); } catch (er) { /* navigation privée */ }
+      if (!deja) M.enregistrerCommande({ nom: f.get('nom'), tel: f.get('tel'), jour: f.get('jour'), creneau: f.get('creneau'), note: f.get('message'), lignes: ids.map(id => ({ id, nom: p[id].nom, prix: p[id].prix, unite: p[id].unite, qte: p[id].qte, note: p[id].note })) });
+    }
     $('#fen-commande').showModal();
   });
   const copier = $('#copier-message');
@@ -230,6 +331,12 @@
   $$('form[data-demo]').forEach(form => form.addEventListener('submit', e => {
     e.preventDefault();
     const merci = document.getElementById(form.dataset.demo), nom = (new FormData(form).get('nom') || '').toString().split(' ')[0];
+    const type = { 'merci-aid': 'aid', 'merci-pro': 'pro', 'merci-contact': 'contact', 'merci-candidature': 'emploi' }[form.dataset.demo];
+    if (M && type) { // la demande arrive dans l'espace de gestion
+      const f = new FormData(form), D = [];
+      for (const [k, v] of f.entries()) { if (typeof v !== 'string' || !v.trim() || k.startsWith('_') || ['nom', 'tel'].includes(k)) continue; const lab = form.querySelector(`[name="${k}"]`)?.dataset.libelle; D.push(lab ? `${lab} : ${v.trim()}` : v.trim()); }
+      M.enregistrerDemande({ type, nom: String(f.get('nom') || f.get('etablissement') || 'Sans nom'), tel: String(f.get('tel') || f.get('contact') || ''), detail: D.join(' · ') || 'Demande envoyée depuis le site', duSite: true });
+    }
     if (merci) { $$('[data-nom]', merci).forEach(s => { s.textContent = nom ? ` ${nom}` : ''; }); merci.hidden = false; form.hidden = true; const prog = form.parentElement.querySelector('.progression'); if (prog) prog.hidden = true; merci.focus(); }
   }));
 
@@ -243,6 +350,7 @@
     e.preventDefault();
     const f = new FormData(formFid), prenom = (f.get('prenom') || '').toString().trim(), num = numeroCarte((f.get('tel') || '').toString());
     remplirCartes(prenom || 'Votre prénom', num); stock.ecrire('mdc-carte', { prenom, num });
+    if (M) M.enregistrerCarte({ prenom, tel: (f.get('tel') || '').toString(), num, notif: f.get('promos') === 'on', proximite: f.get('proximite') === 'on' });
     const t = $('#ma-carte-titre'); if (t) t.textContent = 'Votre carte est prête';
     const bloc = $('#ma-carte'); bloc.hidden = false; bloc.focus(); bloc.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'start' });
   });

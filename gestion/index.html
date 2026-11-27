@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bonjour Rabah | Gestion, Le marché du coin</title>
+<meta name="description" content="Tableau de bord du marché du coin : chiffre du jour, commandes à préparer, alertes, produits les plus vendus.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17110f">
+<link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+<link rel="preload" href="../assets/fonts/BigShouldersDisplay-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/gestion.css">
+</head>
+<body class="g-corps" data-page="tableau">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="g-app">
+  <aside class="g-cote" id="g-cote" aria-label="Menu de gestion">
+    <a class="g-marque" href="../gestion/index.html"><img src="../assets/logo/taureau-blanc.png" alt="" width="281" height="192"><span><b>Le marché du coin</b><small>Espace de gestion</small></span></a>
+    <nav class="g-nav" aria-label="Espace de gestion"><a href="../gestion/index.html" aria-current="page"><span>Tableau de bord</span><b class="g-pastille" data-compte-nav="tableau" hidden></b></a><a href="../gestion/commandes.html"><span>Commandes</span><b class="g-pastille" data-compte-nav="commandes" hidden></b></a><a href="../gestion/produits.html"><span>Produits</span><b class="g-pastille" data-compte-nav="produits" hidden></b></a><a href="../gestion/promotions.html"><span>Promotions</span><b class="g-pastille" data-compte-nav="promotions" hidden></b></a><a href="../gestion/packs.html"><span>Packs et colis</span><b class="g-pastille" data-compte-nav="packs" hidden></b></a><a href="../gestion/fidelite.html"><span>Clients fidélité</span><b class="g-pastille" data-compte-nav="fidelite" hidden></b></a><a href="../gestion/statistiques.html"><span>Statistiques</span><b class="g-pastille" data-compte-nav="statistiques" hidden></b></a><a href="../gestion/demandes.html"><span>Demandes</span><b class="g-pastille" data-compte-nav="demandes" hidden></b></a><a href="../gestion/reglages.html"><span>Réglages</span><b class="g-pastille" data-compte-nav="reglages" hidden></b></a></nav>
+    <div class="g-cote__bas">
+      <a class="g-voir" href="../index.html">Voir le site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+      <p>Connecté : <b data-g-qui>Rabah</b><br><a href="../gestion/connexion.html" data-deconnexion>Se déconnecter</a></p>
+    </div>
+  </aside>
+  <div class="g-principal">
+    <header class="g-haut">
+      <button type="button" class="g-burger" aria-controls="g-cote" aria-expanded="false"><span aria-hidden="true"></span>Menu</button>
+      <div class="g-haut__titre"><p class="g-date" data-date-jour>Aujourd’hui</p><h1>Bonjour Rabah</h1><p class="g-sous">Ce qui se passe aujourd’hui au magasin et en ligne.</p></div>
+      <div class="g-haut__actions"><a class="btn btn--petit" href="../gestion/commandes.html">Commandes à préparer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></div>
+    </header>
+    <main id="contenu" class="g-contenu">
+
+<div class="g-kpis" data-kpis="tableau"></div>
+<div class="g-grille g-grille--2-1">
+  <section class="g-panneau "><div class="g-panneau__tete"><h2>Chiffre d’affaires par jour, 30 derniers jours</h2><button type="button" class="g-lien" data-basculer-tableau="ca30" aria-pressed="false">Voir en tableau</button></div><div class="g-graphe" data-graphe="ca30"></div><div class="g-table-zone" data-tableau="ca30" hidden></div></section>
+  <section class="g-panneau "><div class="g-panneau__tete"><h2>À faire maintenant</h2></div><ul class="g-alertes" data-alertes></ul></section>
+</div>
+<div class="g-grille g-grille--2">
+  <section class="g-panneau "><div class="g-panneau__tete"><h2>Les plus vendus, 7 derniers jours</h2></div><div data-barres="top7"></div><p class="g-pied-panneau"><a class="lien" href="../gestion/statistiques.html">Toutes les statistiques</a></p></section>
+  <section class="g-panneau "><div class="g-panneau__tete"><h2>Raccourcis</h2></div><div class="g-raccourcis">
+    <a href="../gestion/produits.html#nouveau"><b>Ajouter un produit</b><span>Nom, prix, photo, rayon</span></a>
+    <a href="../gestion/promotions.html#nouvelle"><b>Lancer une promotion</b><span>Prix, dates, tampon sur le site</span></a>
+    <a href="../gestion/fidelite.html#notifier"><b>Envoyer une notification</b><span>Aux clients de la carte</span></a>
+    <a href="../gestion/packs.html#nouveau-pack"><b>Créer un pack</b><span>Plusieurs produits, un prix</span></a>
+    <a href="../gestion/commandes.html#tel"><b>Noter une commande téléphone</b><span>Elle rejoint les commandes du site</span></a>
+    <a href="../gestion/reglages.html"><b>Changer le bandeau du site</b><span>Fermeture, arrivage, fête</span></a>
+  </div></section>
+</div>
+<div class="g-grille g-grille--2">
+  <section class="g-panneau "><div class="g-panneau__tete"><h2>Dernières ventes</h2><a class="g-lien" href="../gestion/commandes.html">Commandes</a></div><ul class="g-flux" data-flux></ul></section>
+  <section class="g-panneau "><div class="g-panneau__tete"><h2>Les meilleurs clients de la carte, 30 jours</h2><a class="g-lien" href="../gestion/fidelite.html">Tous les clients</a></div><div data-barres="clients30"></div></section>
+</div>
+    </main>
+    <p class="g-demo"><b>Démonstration</b> : tout ce que vous modifiez ici est enregistré dans ce navigateur et se voit aussitôt sur le site. Dans la version réelle, les données vivent sur un serveur sécurisé, chaque employé a son accès, et la caisse alimente les ventes et la carte de fidélité.</p>
+  </div>
+</div>
+<div class="g-fond-menu" data-fermer-menu hidden></div>
+<div class="g-toast" id="g-toast" role="status" aria-live="polite" hidden></div>
+<script src="../assets/js/catalogue.js" defer></script>
+<script src="../assets/js/magasin.js" defer></script>
+<script src="../assets/js/gestion.js" defer></script>
+</body>
+</html>

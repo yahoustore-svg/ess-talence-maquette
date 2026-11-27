@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Commandes à préparer | Gestion, Le marché du coin</title>
+<meta name="description" content="Commandes pour retrait du marché du coin : à préparer, prêtes, retirées, avec le message WhatsApp au client.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17110f">
+<link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+<link rel="preload" href="../assets/fonts/BigShouldersDisplay-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/gestion.css">
+</head>
+<body class="g-corps" data-page="commandes">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="g-app">
+  <aside class="g-cote" id="g-cote" aria-label="Menu de gestion">
+    <a class="g-marque" href="../gestion/index.html"><img src="../assets/logo/taureau-blanc.png" alt="" width="281" height="192"><span><b>Le marché du coin</b><small>Espace de gestion</small></span></a>
+    <nav class="g-nav" aria-label="Espace de gestion"><a href="../gestion/index.html"><span>Tableau de bord</span><b class="g-pastille" data-compte-nav="tableau" hidden></b></a><a href="../gestion/commandes.html" aria-current="page"><span>Commandes</span><b class="g-pastille" data-compte-nav="commandes" hidden></b></a><a href="../gestion/produits.html"><span>Produits</span><b class="g-pastille" data-compte-nav="produits" hidden></b></a><a href="../gestion/promotions.html"><span>Promotions</span><b class="g-pastille" data-compte-nav="promotions" hidden></b></a><a href="../gestion/packs.html"><span>Packs et colis</span><b class="g-pastille" data-compte-nav="packs" hidden></b></a><a href="../gestion/fidelite.html"><span>Clients fidélité</span><b class="g-pastille" data-compte-nav="fidelite" hidden></b></a><a href="../gestion/statistiques.html"><span>Statistiques</span><b class="g-pastille" data-compte-nav="statistiques" hidden></b></a><a href="../gestion/demandes.html"><span>Demandes</span><b class="g-pastille" data-compte-nav="demandes" hidden></b></a><a href="../gestion/reglages.html"><span>Réglages</span><b class="g-pastille" data-compte-nav="reglages" hidden></b></a></nav>
+    <div class="g-cote__bas">
+      <a class="g-voir" href="../index.html">Voir le site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+      <p>Connecté : <b data-g-qui>Rabah</b><br><a href="../gestion/connexion.html" data-deconnexion>Se déconnecter</a></p>
+    </div>
+  </aside>
+  <div class="g-principal">
+    <header class="g-haut">
+      <button type="button" class="g-burger" aria-controls="g-cote" aria-expanded="false"><span aria-hidden="true"></span>Menu</button>
+      <div class="g-haut__titre"><p class="g-date" data-date-jour>Aujourd’hui</p><h1>Commandes à préparer</h1><p class="g-sous">Les commandes envoyées depuis le site, et celles prises au téléphone.</p></div>
+      <div class="g-haut__actions"><button type="button" class="btn btn--petit btn--encre" id="tel" data-ouvrir="fen-tel">Saisir une commande téléphone</button></div>
+    </header>
+    <main id="contenu" class="g-contenu">
+
+<div class="g-outils">
+  <div class="g-filtres" role="group" aria-label="Filtrer les commandes" data-filtres="commandes">
+    <button type="button" data-filtre="afaire" aria-pressed="true">À préparer <b data-n="afaire"></b></button>
+    <button type="button" data-filtre="prete" aria-pressed="false">Prêtes <b data-n="prete"></b></button>
+    <button type="button" data-filtre="retiree" aria-pressed="false">Retirées <b data-n="retiree"></b></button>
+    <button type="button" data-filtre="annulee" aria-pressed="false">Annulées <b data-n="annulee"></b></button>
+    <button type="button" data-filtre="toutes" aria-pressed="false">Toutes <b data-n="toutes"></b></button>
+  </div>
+</div>
+<div class="g-commandes" data-liste-commandes></div>
+<dialog id="fen-tel" class="g-fen" aria-labelledby="fen-tel-titre"><div class="g-fen__dedans"><div class="g-fen__tete"><h2 id="fen-tel-titre">Commande prise au téléphone</h2><button type="button" class="g-fermer" data-fermer-fen aria-label="Fermer">×</button></div><form class="formulaire g-form" id="form-tel" novalidate>
+  <div class="ligne-champs"><div class="champ"><label for="tel-nom">Nom du client</label><input id="tel-nom" name="nom" required></div><div class="champ"><label for="tel-tel">Téléphone</label><input id="tel-tel" name="tel" type="tel" inputmode="tel"></div></div>
+  <div class="ligne-champs"><div class="champ"><label for="tel-jour">Jour de retrait</label><select id="tel-jour" name="jour"></select></div><div class="champ"><label for="tel-creneau">Créneau</label><select id="tel-creneau" name="creneau"><option>8 h – 10 h</option><option>10 h – 12 h</option><option>12 h – 14 h</option><option>14 h – 16 h</option><option>16 h – 18 h</option><option>18 h – 20 h</option></select></div></div>
+  <div class="champ"><label for="tel-lignes">Ce que le client veut</label><textarea id="tel-lignes" name="lignes" required placeholder="Une ligne par produit, par exemple :
+2 kg de cuisses de poulet
+1 gigot d’agneau en tranches"></textarea></div>
+  <div class="champ"><label for="tel-total">Total estimé (€)</label><input id="tel-total" name="total" type="number" min="0" step="0.01" inputmode="decimal"><span class="aide">Facultatif : le prix final est celui de la pesée.</span></div>
+  <p class="erreur-etape" role="alert" hidden></p>
+  <div class="g-fen__actions"><button class="btn btn--petit" type="submit">Enregistrer la commande</button><button type="button" class="retour" data-fermer-fen>Annuler</button></div>
+</form></div></dialog>
+    </main>
+    <p class="g-demo"><b>Démonstration</b> : tout ce que vous modifiez ici est enregistré dans ce navigateur et se voit aussitôt sur le site. Dans la version réelle, les données vivent sur un serveur sécurisé, chaque employé a son accès, et la caisse alimente les ventes et la carte de fidélité.</p>
+  </div>
+</div>
+<div class="g-fond-menu" data-fermer-menu hidden></div>
+<div class="g-toast" id="g-toast" role="status" aria-live="polite" hidden></div>
+<script src="../assets/js/catalogue.js" defer></script>
+<script src="../assets/js/magasin.js" defer></script>
+<script src="../assets/js/gestion.js" defer></script>
+</body>
+</html>

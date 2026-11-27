@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connexion | Gestion, Le marché du coin</title>
+<meta name="description" content="Espace de gestion du marché du coin : produits, promotions, packs, commandes et clients de la carte de fidélité.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17110f">
+<link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+<link rel="preload" href="../assets/fonts/BigShouldersDisplay-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/gestion.css">
+</head>
+<body class="g-corps g-corps--connexion" data-page="connexion">
+<main class="g-connexion" id="contenu">
+  <div class="g-connexion__carte">
+    <a class="g-marque g-marque--sombre" href="../index.html"><img src="../assets/logo/taureau-rouge.png" alt="" width="281" height="192"><span><b>Le marché du coin</b><small>Boucherie halal, chez Rabah</small></span></a>
+    <h1>L’espace de l’équipe</h1>
+    <p class="g-sous">Produits, prix, promotions, packs, commandes à préparer et clients de la carte : tout se gère d’ici, depuis le téléphone ou l’ordinateur du magasin.</p>
+    <form class="formulaire" id="form-connexion" novalidate>
+      <div class="champ"><label for="cx-qui">Identifiant</label><input id="cx-qui" name="qui" autocomplete="username" value="rabah" required></div>
+      <div class="champ"><label for="cx-code">Code d’accès</label><input id="cx-code" name="code" type="password" inputmode="numeric" autocomplete="current-password" required><span class="aide">Code de la démonstration : <b>2021</b></span></div>
+      <p class="erreur-etape" id="cx-erreur" role="alert" hidden></p>
+      <button class="btn" type="submit">Entrer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="note">Version réelle : un compte par employé (patron, comptoir, caisse) avec des droits différents, et une connexion sécurisée. Pour la présentation, vous pouvez aussi <a href="../gestion/index.html">ouvrir directement le tableau de bord</a>.</p>
+    <p><a class="lien" href="../index.html">Retour au site</a></p>
+  </div>
+  <ul class="g-connexion__liste" aria-label="Ce que l’équipe gère seule">
+    <li><b>Ajouter un produit</b> avec sa photo prise au téléphone</li>
+    <li><b>Lancer ou arrêter une promo</b>, le tampon apparaît sur le site</li>
+    <li><b>Composer un pack</b> à prix fixe</li>
+    <li><b>Préparer les commandes</b> et prévenir le client sur WhatsApp</li>
+    <li><b>Suivre les clients de la carte</b> : ce qu’ils dépensent, ce qu’ils achètent</li>
+    <li><b>Voir ce qui se vend</b>, rayon par rayon</li>
+  </ul>
+</main>
+<script src="../assets/js/catalogue.js" defer></script>
+<script src="../assets/js/magasin.js" defer></script>
+<script src="../assets/js/gestion.js" defer></script>
+</body>
+</html>
