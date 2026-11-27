@@ -125,7 +125,7 @@
 .g-filtres button[aria-pressed=true] b{background:var(--safran)}
 
 /* Tableaux */
-.g-table-zone{overflow-x:auto;background:#fff;border:1px solid var(--filet);border-radius:2px}
+.g-table-zone{position:relative;overflow-x:auto;background:#fff;border:1px solid var(--filet);border-radius:2px}
 .g-panneau .g-table-zone{border:0;margin:0 -4px}
 .g-table{width:100%;border-collapse:collapse;font-size:15px}
 .g-table th,.g-table td{padding:10px 12px;text-align:left;border-bottom:1px solid #eceeef;vertical-align:middle}
